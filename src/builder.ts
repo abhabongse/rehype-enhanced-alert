@@ -114,7 +114,7 @@ export function builder(): Plugin<[Options?], hast.Root> {
           if (!is(text, "text")) return;
 
           // VALIDATION: The text must start with the alert syntax pattern:
-          // - It begins with "[!TYPE]" where TYPE is an uppercase string
+          // - It begins with "[!TYPE]" where TYPE is an alphanumeric string
           // - Followed by an optional display text until the first newline character.
           const match = text.value.match(alertRegex);
           if (!match || match.index === undefined) return;
@@ -135,7 +135,7 @@ export function builder(): Plugin<[Options?], hast.Root> {
             } else {
               // If there are no more siblings after the alert heading,
               // we need to recalculate where the rest of the children of the blockquote start.
-              headIndex++; // Starting from the next note
+              headIndex++; // Starting from the next node
               while (
                 headIndex < bqNode.children.length &&
                 whitespace(bqNode.children[headIndex])

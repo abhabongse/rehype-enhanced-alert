@@ -8,6 +8,9 @@ import type { Options } from "./types.ts";
  * A {@link https://github.com/rehypejs/rehype | Rehype} plugin
  * which transforms some blockquote elements into alert boxes.
  *
+ * This is a wrapper around {@linkcode builder}
+ * accepting an optional {@linkcode Options} object.
+ *
  * @see {@link https://jsr.io/@abhabongse/rehype-enhanced-alert | Package Overview}
  * for a walkthrough on plugin features.
  *
@@ -23,5 +26,6 @@ export const rehypeEnhancedAlert: Plugin<[Options?], hast.Root> = builder();
  *  ```typescript
  *  export const DEFAULT_TYPES = ["note", "tip", "important", "warning", "caution"];
  *  ```
+ *  @constant
  */
 export const DEFAULT_TYPES = ["note", "tip", "important", "warning", "caution"];

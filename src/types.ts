@@ -26,10 +26,10 @@ export interface SimpleOptions {
    * Conversely, if `[!TYPE]` is not one of the allowed types,
    * the blockquote element will be left untouched.
    *
-   * Additionally, this option can be set to `true` to indicate that
-   * all arbitrary strings are accepted as alert types.
-   * However, setting this option to `false` will default to
-   * a set of original GitHub-style alert types, which is the default behavior.
+   * This option should be set to either a boolean or a string array.
+   * If set to `true`, all arbitrary strings are accepted as alert types.
+   * If set to `false`, only the original GitHub-style alert types are allowed (default behavior).
+   * If set to a string array, only the specified types are allowed.
    *
    * See {@linkcode [builder.ts].DEFAULT_TYPES | DEFAULT_TYPES}
    * for the full list of the original set of allowed types.
